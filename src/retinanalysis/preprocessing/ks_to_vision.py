@@ -499,7 +499,7 @@ def ks_datafile_to_vision(
         # Write ei
         n_cpus = cpu_count()
 
-        # Use 60% of available CPUs
+        # Use 80% of available CPUs
         available_cpus = int(n_cpus * 0.8)
 
         if verbose:
