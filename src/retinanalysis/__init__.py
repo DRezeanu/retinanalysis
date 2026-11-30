@@ -59,7 +59,6 @@ from .preprocessing.raw_data_loader import (
     RawDataContainer,
 )
 from .preprocessing.binary_merge import merge_binary
-from .preprocessing import frame_parser
 
 
 # Import classes last
