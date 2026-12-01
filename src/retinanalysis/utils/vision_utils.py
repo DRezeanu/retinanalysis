@@ -425,7 +425,7 @@ def get_ells(
     d_cells_by_type: Dict[str, List[int]],
     std_scaling: float = 1.6,
     units: str = "pixels",
-) -> Tuple[Dict[str, dict], int]:
+) -> Tuple[Dict[str, dict], float]:
 
     if "microns" in units.lower():
         scale_factor = analysis_chunk.microns_per_stixel
@@ -561,7 +561,7 @@ def get_spike_xarr(
 
     for ct in cell_types:
         if len(filtered_df.query("cell_type == @ct").values) < minimum_n:
-            print(
+            tqdm.write(
                 f"Removing {ct} from spike time array, too few cells (n = {len(filtered_df.query('cell_type==@ct').values)})..."
             )
             indices = filtered_df.query("cell_type == @ct").index
@@ -623,7 +623,7 @@ def get_spike_dict(
 
     for ct in cell_types:
         if len(filtered_df.query("cell_type == @ct").values) < minimum_n:
-            print(
+            tqdm.write(
                 f"Removing {ct} from spike time array, too few cells (n = {len(filtered_df.query('cell_type==@ct').values)})..."
             )
             indices = filtered_df.query("cell_type == @ct").index
@@ -737,7 +737,7 @@ def bin_spike_times_by_frames(
 
     binned_times = []
     # For each cell's spike times
-    for all_sts in tqdm(spike_times):
+    for all_sts in tqdm(spike_times, desc="Binning spike times: ", leave=False):
         cell_times = []
         # For each epoch of times for that cell
         for e_idx, e_sts in enumerate(all_sts):
